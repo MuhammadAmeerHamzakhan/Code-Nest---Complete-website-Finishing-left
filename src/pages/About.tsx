@@ -1,183 +1,297 @@
+// src/components/sections/AboutUs/index.tsx
 "use client";
 
 import React from "react";
 import styled from "styled-components";
-import { COLORS } from "../styles/global";
-import Counter from "../components/Counter"; // ✅ Added this import
+import { ArrowRight } from "react-feather";
+import CountUp from "react-countup"; // I recommend installing: npm install react-countup
 
-// ========= Styled Components ========== //
+// If you don't have react-countup, you can use your existing Counter component
+// import Counter from "../components/Counter";
 
-const PageWrap = styled.div`
-  background: #f5f6ff;
-  color: #0c1215;
-  padding-top: 80px;
+export default function AboutUs() {
+  return (
+    <Section>
+      <Container>
+        {/* --- Top Header Section --- */}
+        <HeaderRow>
+          <MainTitle>
+            We are
+            <VideoCircle>
+              <video
+                src="assets/videos/office.mp4" // Make sure file exists here or import it
+                autoPlay
+                loop
+                muted
+                playsInline
+              />
+            </VideoCircle>
+            CODE NEST 
+          </MainTitle>
+        </HeaderRow>
+
+        {/* --- Grid Content Section --- */}
+        <StatsGrid>
+          {/* Column 1: Mission Statement */}
+          <MissionColumn>
+            <TopBadge>
+              <span>✦ Since 2024</span>
+            </TopBadge>
+            <MissionText>
+              The COde Nest mission <br />
+              is to help our customers <br />
+              and teammates grow
+            </MissionText>
+            <LearnMoreBtn>
+              Learn more about us
+              <ArrowIcon>
+                <ArrowRight size={14} />
+              </ArrowIcon>
+            </LearnMoreBtn>
+          </MissionColumn>
+
+          {/* Column 2: Team */}
+          <StatColumn>
+            <StatLabel>Team</StatLabel>
+            <StatNumber>
+              <CountUp end={25} duration={2.5} suffix="+" />
+            </StatNumber>
+          </StatColumn>
+
+          {/* Column 3: Projects */}
+          <StatColumn>
+            <StatLabel>
+              Projects in the last <br /> 2 years
+            </StatLabel>
+            <StatNumber>
+              <CountUp end={119} duration={2.5} />
+            </StatNumber>
+          </StatColumn>
+
+          {/* Column 4: Dev Centers */}
+          <StatColumn className="last-col">
+            <StatLabel>Dev centers</StatLabel>
+            <StatNumber>
+              <CountUp end={2} duration={2.5} />
+            </StatNumber>
+          </StatColumn>
+        </StatsGrid>
+      </Container>
+    </Section>
+  );
+}
+
+/* ========== Styled Components ========== */
+
+const Section = styled.section`
+  background-color: #ffffff;
+  color: #121212;
+  padding: 100px 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 `;
 
 const Container = styled.div`
-  max-width: 1400px;
-  margin: auto;
-  padding: 0 24px;
-`;
-
-/* ========== HERO SECTION ========== */
-const HeroWrap = styled.section`
-  text-align: center;
-  padding: 120px 0 80px;
-`;
-
-const HeroTitle = styled.h1`
-  font-size: 85px;
-  font-weight: 700;
-  line-height: 1.05;
-  color: #0c1215;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
 
   @media (max-width: 768px) {
-    font-size: 50px;
-  }
-
-  strong {
-    color: ${COLORS.lightGreen};
+    padding: 0 24px;
   }
 `;
 
-const HeroVideoCircle = styled.div`
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  overflow: hidden;
-  margin: 0 auto 40px;
-  border: 4px solid ${COLORS.lightGreen};
+/* --- Header Row --- */
+
+const HeaderRow = styled.div`
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 80px;
+  padding-left: 0;
+`;
+
+const MainTitle = styled.h2`
+  font-size: 92px;
+  font-weight: 500; /* Not super bold, sleek look */
+  letter-spacing: -2.5px;
+  color: #1c1c1c;
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 30px;
+  margin: 0;
+  line-height: 1;
 
-  video,
-  img {
+  @media (max-width: 1200px) {
+    font-size: 64px;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  @media (max-width: 768px) {
+    font-size: 42px;
+  }
+`;
+
+const VideoCircle = styled.div`
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  /* Clean border if needed, usually Coax uses just the video or a thin stroke */
+  border: 1px solid rgba(0,0,0,0.05); 
+  flex-shrink: 0;
+
+  video {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-`;
 
-const SubText = styled.p`
-  max-width: 700px;
-  margin: 20px auto 0;
-  font-size: 19px;
-  color: #555;
-`;
-
-/* ========== MISSION SECTION ========== */
-
-const MissionWrap = styled.section`
-  margin: 120px 0;
-  padding-bottom: 40px;
-`;
-
-const MissionHeading = styled.h2`
-  text-align: center;
-  font-size: 52px;
-  font-weight: 700;
-  color: #0c1215;
-  margin-bottom: 60px;
-
-  @media (max-width: 768px) {
-    font-size: 36px;
+  @media (max-width: 1200px) {
+    width: 90px;
+    height: 90px;
   }
 `;
 
-const MissionRow = styled.div`
+/* --- Stats Grid Layout --- */
+
+const StatsGrid = styled.div`
   display: grid;
-  grid-template-columns: 1.2fr 1fr 1fr 1fr;
-  gap: 20px;
-
-  @media (max-width: 960px) {
+  /* Columns: 1 large (Mission) + 3 Stats */
+  grid-template-columns: 1.4fr 1fr 1fr 1fr; 
+  /* The distinct top border */
+  border-top: 1px solid #e1e1e1; 
+  
+  @media (max-width: 1024px) {
     grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid #e1e1e1;
   }
-  @media (max-width: 580px) {
+  @media (max-width: 600px) {
     grid-template-columns: 1fr;
   }
 `;
 
-const MissionLeft = styled.div`
-  padding-right: 20px;
-  font-size: 28px;
+/* --- Mission Column (Left) --- */
+
+const MissionColumn = styled.div`
+  padding: 40px 40px 0 0; /* Top padding, right padding for spacing */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  border-right: 1px solid #e1e1e1;
+  min-height: 400px; /* Ensure height for spacing */
+
+  @media (max-width: 1024px) {
+    border-right: none;
+    padding-right: 0;
+    margin-bottom: 40px;
+    min-height: auto;
+  }
+`;
+
+const TopBadge = styled.div`
+  display: inline-block;
+  background-color: #eff3ff; /* Very light blue bg */
+  padding: 6px 12px;
+  border-radius: 6px;
+  margin-bottom: 24px;
+
+  span {
+    color: #3655df; /* Coax Blue */
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+`;
+
+const MissionText = styled.h3`
+  font-size: 38px;
+  line-height: 1.15;
   font-weight: 500;
-  line-height: 1.3;
-  color: #151515;
-`;
+  color: #1c1c1c;
+  letter-spacing: -1px;
+  margin: 0 0 auto 0; /* Push button to bottom if flex container expands */
+  max-width: 420px;
 
-const StatCard = styled.div`
-  padding: 30px;
-  border-left: 1px solid #ddd;
-
-  h3 {
-    font-size: 42px;
-    font-weight: 700;
-    color: ${COLORS.lightGreen};
-  }
-
-  p {
-    font-size: 15px;
-    margin-bottom: 8px;
-    color: #555;
+  @media (max-width: 768px) {
+    font-size: 28px;
+    margin-bottom: 30px;
   }
 `;
 
-// ====================================== //
+const LearnMoreBtn = styled.button`
+  background: #0b5cff; /* Vivid Blue */
+  color: #fff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  transition: background 0.2s;
 
-export default function AboutPage() {
-  return (
-    <PageWrap>
-      <Container>
-        {/* ========== HERO ========== */}
-        <HeroWrap>
-          <HeroVideoCircle>
-            <img src="/assets/team.jpg" alt="Team" />
-          </HeroVideoCircle>
+  &:hover {
+    background: #004ad9;
+  }
+`;
 
-          <HeroTitle>
-            We are <strong>Code Nest</strong>
-          </HeroTitle>
+const ArrowIcon = styled.span`
+  display: flex;
+  align-items: center;
+`;
 
-          <SubText>
-            Code Nest delivers scalable, modern software solutions — connecting
-            strategy, engineering, growth and digital experiences that help
-            businesses scale globally.
-          </SubText>
-        </HeroWrap>
+/* --- Stat Columns (Right) --- */
 
-        {/* ========== MISSION ========== */}
-        <MissionWrap>
-          <MissionHeading>We empower teams to create value</MissionHeading>
+const StatColumn = styled.div`
+  padding: 40px 0 0 40px; /* Indent content */
+  border-right: 1px solid #e1e1e1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Pushes number to bottom */
+  min-height: 380px;
 
-          <MissionRow>
-            <MissionLeft>
-              The Code Nest mission is to help our customers and teammates grow.
-            </MissionLeft>
+  /* Remove border for the very last column */
+  &.last-col {
+    border-right: none;
+  }
 
-            <StatCard>
-              <p>Team</p>
-              <h3>
-                <Counter end={25} suffix="+" />   {/* ✅ ANIMATED */}
-              </h3>
-            </StatCard>
+  @media (max-width: 1024px) {
+    padding: 30px 0;
+    min-height: 200px;
+    border-right: none; /* Remove vertical borders on mobile grid */
+    border-bottom: 1px solid #efefef;
+    
+    &.last-col {
+      border-bottom: none;
+    }
+  }
+`;
 
-            <StatCard>
-              <p>Projects Delivered</p>
-              <h3>
-                <Counter end={100} suffix="+" />   {/* ✅ ANIMATED */}
-              </h3>
-            </StatCard>
+const StatLabel = styled.p`
+  font-size: 17px;
+  color: #8c8c8c; /* Light grey text */
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 400;
+`;
 
-            <StatCard>
-              <p>Development Centers</p>
-              <h3>
-                <Counter end={2} />               {/* ✅ ANIMATED */}
-              </h3>
-            </StatCard>
-          </MissionRow>
-        </MissionWrap>
-      </Container>
-    </PageWrap>
-  );
-}
+const StatNumber = styled.div`
+  font-size: 72px;
+  color: #0b5cff; /* Vivid Blue */
+  font-weight: 500;
+  letter-spacing: -2px;
+  line-height: 1;
+  margin-bottom: 10px; /* Slight optical adjustment */
+
+  @media (max-width: 1200px) {
+    font-size: 56px;
+  }
+`;
